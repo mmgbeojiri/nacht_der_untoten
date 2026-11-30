@@ -10,7 +10,7 @@ class Player{
     this.proneStrength = 0.1;
 
     this.moveStrength = this.walkStrength;
-    this.jumpStrength = 5;
+    this.jumpStrength = 1;
 
     this.moving = false;
     this.jumping = false;
@@ -45,7 +45,7 @@ class Player{
     this.driver = document.createElement("a-sphere");
     this.driver.setAttribute("color","yellow");
     this.driver.setAttribute("opacity",0.1);
-    this.driver.setAttribute("dynamic-body",{mass:5, angularDamping: 0.9});
+    this.driver.setAttribute("dynamic-body",{mass:1, angularDamping: 0.9});
     this.driver.setAttribute("radius",0.5);
 	this.driver.setAttribute("position", initialPos);
 	
@@ -68,27 +68,29 @@ class Player{
       if(e.key == "Control") {
         slidingDebounce = true;
       }
-			delete this.pressed[e.key];
+			delete this.pressed[e.key.toLowerCase()];
 			  if(e.key == "ArrowUp" || e.key == "ArrowLeft" || e.key == "ArrowRight" || e.key == "ArrowDown" ||
-				 e.key.toLowerCase() == "w" || e.key == "a" || e.key == "s" || e.key == "d" ){
+				 e.key == "w" || e.key == "a" || e.key == "s" || e.key == "d" ){
 				this.moving = false;
 			  }
 		}
+          console.log(this.pressed)
+
     });
     window.addEventListener("keydown",(e)=>{
 		if(activeCamera == this.name){
-			this.pressed[e.key] = true; 
+			this.pressed[e.key.toLowerCase()] = true; 
 
-      if (this.pressed["c"]) { // this is lowercase c, if shift + c is that we dont want to prone, we want to dive
+      if (this.pressed["c"] && !this.sprinting && !this.diving) { // this is lowercase c, if shift + c is that we dont want to prone, we want to dive
         this.proning = !this.proning; // Toggle proning state
       }
 
-      if(e.key == "C") {
+      if((e.key == "C" || e.key=="c") && this.sprinting) {
         if (this.proning) {this.proning = false; }
         else if (this.sprinting && dolphinDiveDebounce) {
           console.log("dolphin dive")
           dolphinDiveDebounce = false;
-          let impulse = new CANNON.Vec3(0, this.jumpStrength*5, 0); // jump in the dolphin dive
+          let impulse = new CANNON.Vec3(0, this.jumpStrength * 5, 0); // jump in the dolphin dive
 
           
       this.driver.body.applyImpulse(impulse, new CANNON.Vec3(0, 0, 0));
@@ -99,7 +101,7 @@ class Player{
 
       
 
-      if(e.key == "Control"){
+      if(e.key == "control"){
         if (Math.abs(this.dx) > 1 || Math.abs(this.dz) > 1) {
           if (slidingDebounce) {
           console.log("sliding!")
@@ -117,7 +119,7 @@ class Player{
 		}
 
 
-      //console.log(this.pressed)
+      console.log(this.pressed)
     })
 	
 	
@@ -162,7 +164,7 @@ class Player{
     if (this.proning) {
       this.targetCameraHeight = 0.2; // Proning height
     } else
-    if (this.pressed["Control"] ) {
+    if (this.pressed["control"] ) {
       this.targetCameraHeight = 0.5; // Crouching height
     } else {
 
@@ -192,13 +194,15 @@ class Player{
     this.divingThetaDebounce = false;
   }
   this.deaccelerationFactor = 0.9; // Normal friction
-  this.getLowercaseKeyPressed("D") ? dKey = 1 : dKey = 0;
-  this.getLowercaseKeyPressed("A") ? aKey = 1 : aKey = 0;
-  this.getLowercaseKeyPressed("W") ? wKey = 1 : wKey = 0;
-  this.getLowercaseKeyPressed("S") ? sKey = 1 : sKey = 0;
-  this.pressed["Shift"] ? this.sprinting = true : this.sprinting = false;
+  this.pressed["d"] ? dKey = 1 : dKey = 0;
+  this.pressed["a"] ? aKey = 1 : aKey = 0;
+  this.pressed["w"] ? wKey = 1 : wKey = 0;
+  this.pressed["s"] ? sKey = 1 : sKey = 0;
+  this.pressed["shift"] == true ? this.sprinting = true : this.sprinting = false;
+  console.log()
+  
   this.moveStrength = this.sprinting ? this.sprintStrength : this.walkStrength;
-  if (this.pressed["Control"]) {
+  if (this.pressed["control"]) {
     this.moveStrength = this.crouchStrength;
     
   }
@@ -240,7 +244,7 @@ this.simulated_velocity_x = impulse.x;
 
 this.last_theoretical_velocity_x = this.driver.body.velocity.x
 
-console.log( this.simulated_velocity_x - this.last_theoretical_velocity_x)
+//console.log( this.simulated_velocity_x - this.last_theoretical_velocity_x)
 if (Math.abs(this.simulated_velocity_x - this.last_theoretical_velocity_x) > 10) {
   console.log("ow")
   this.driver.body.velocity.x = 0
@@ -302,12 +306,18 @@ this.driver.body.velocity.z = impulse.z;
 		this.driver.body.velocity.x = 0;
 		this.driver.body.velocity.y = 0;
         this.driver.body.velocity.z = 0;
+        this.dx = 0;
+        this.dz = 0;
+        this.sprinting = false;
+        this.diving = false;
+        this.proning = false;
+        this.divingTheta = null;
 		//this.driver.object3D.position.x = 0;
 		//this.driver.object3D.position.y = 3;
 		//this.driver.object3D.position.z = 0;
 		this.driver.removeAttribute("dynamic-body");
 		this.driver.setAttribute("position",position);
-		this.driver.setAttribute("dynamic-body",{mass:5});
+		this.driver.setAttribute("dynamic-body",{mass:1});
 		this.restore = false;
 	}
   }
@@ -318,7 +328,7 @@ this.driver.body.velocity.z = impulse.z;
         this.driver.body.velocity.z = 0;
 		this.driver.removeAttribute("dynamic-body");
 		this.driver.setAttribute("position",{x:x, y:y, z:z});
-		this.driver.setAttribute("dynamic-body",{mass:5});
+		this.driver.setAttribute("dynamic-body",{mass:1});
   }
 
   getPosition(){
