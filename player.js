@@ -192,10 +192,10 @@ class Player{
     this.divingThetaDebounce = false;
   }
   this.deaccelerationFactor = 0.9; // Normal friction
-  this.pressed["d"] ? dKey = 1 : dKey = 0;
-  this.pressed["a"] ? aKey = 1 : aKey = 0;
-  this.pressed["w"] ? wKey = 1 : wKey = 0;
-  this.pressed["s"] ? sKey = 1 : sKey = 0;
+  this.getLowercaseKeyPressed("D") ? dKey = 1 : dKey = 0;
+  this.getLowercaseKeyPressed("A") ? aKey = 1 : aKey = 0;
+  this.getLowercaseKeyPressed("W") ? wKey = 1 : wKey = 0;
+  this.getLowercaseKeyPressed("S") ? sKey = 1 : sKey = 0;
   this.pressed["Shift"] ? this.sprinting = true : this.sprinting = false;
   this.moveStrength = this.sprinting ? this.sprintStrength : this.walkStrength;
   if (this.pressed["Control"]) {
@@ -287,6 +287,13 @@ this.driver.body.velocity.z = impulse.z;
   }
 
 	
+  }
+
+  getLowercaseKeyPressed(key) {
+    if (this.pressed[key] || this.pressed[key.toLowerCase()]) {
+      return true;
+    }
+    return false;
   }
   
   resetPosition(position){	  
