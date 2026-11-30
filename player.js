@@ -74,7 +74,7 @@ class Player{
 				this.moving = false;
 			  }
 		}
-          console.log(this.pressed)
+          //console.log(this.pressed)
 
     });
     window.addEventListener("keydown",(e)=>{
@@ -101,30 +101,26 @@ class Player{
 
       
 
-      if(e.key == "control"){
-        if (Math.abs(this.dx) > 1 || Math.abs(this.dz) > 1) {
-          if (slidingDebounce) {
-          console.log("sliding!")
-          this.deaccelerationFactor = 0.99; // Sliding friction
-          this.dx *= 2
-          this.dz *= 2
-          slidingDebounce = false
-        }
-          /* let impulse = new CANNON.Vec3((5 * Math.cos(this.theta)) + (this.dz * Math.sin(this.theta)), 0, (this.dz * Math.cos(this.theta)) - (5* Math.sin(this.theta)));
-          
-          this.driver.body.applyImpulse(impulse, new CANNON.Vec3(5, 0, 0)); // this line is commented out because it provides its own friction value*/
+      if(e.key == "Control") {
+        if (this.pressed["shift"] == true) {
+        if (slidingDebounce) {        slidingDebounce = false;
+        console.log("sliding? horizontal component equals", Math.sin(this.theta), "and vertical component equals", Math.cos(this.theta))
+        this.dx += 50*Math.sin(this.theta)
+        this.dz += -50*Math.cos(this.theta)
         }
       }
+      }
+      }
 
-		}
+		});
 
 
-      console.log(this.pressed)
-    })
-	
-	
-		this.health = 100;
-	}
+      //console.log(this.pressed)
+      
+      
+      this.health = 100;
+    }
+    
 
 
   
@@ -311,7 +307,8 @@ this.driver.body.velocity.z = impulse.z;
         this.sprinting = false;
         this.diving = false;
         this.proning = false;
-        this.divingTheta = null;
+        this.divingThetaDebounce = true;
+        this.divingTheta = null
 		//this.driver.object3D.position.x = 0;
 		//this.driver.object3D.position.y = 3;
 		//this.driver.object3D.position.z = 0;
