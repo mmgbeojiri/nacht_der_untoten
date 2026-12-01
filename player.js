@@ -4,6 +4,7 @@ class Player{
 	//console.log(this.name)
     this.obj = document.querySelector(selector);
 
+    //Walkspeed
     this.walkStrength = 1;
     this.sprintStrength = 2;
     this.crouchStrength = 0.5;
@@ -15,19 +16,23 @@ class Player{
     this.moving = false;
     this.jumping = false;
 
+    //States
 	this.grounded = false;
   this.proning = false;
   this.sprinting = false;
   this.diving = false;
+  this.sliding = false;
 
   this.divingTheta = null;
   this.divingThetaDebounce = true;
 
- this.cameraHeight = 1;
+  this.cameraHeight = 1;
   this.targetCameraHeight = 1;
   
   this.deaccelerationFactor = 0.9; // Number between 0 and 1, 1 is no friction and 0 is all friction
-
+  this.deaccelerationFactorWhileSliding = 0.99 // Number > deaccelerationfactor
+  
+  this.currentDeaccelerationFactor = 0.9;
   this.slidingTimer = 0;
 
 
@@ -69,6 +74,7 @@ class Player{
       }
       if(e.key == "Control") {
         slidingDebounce = true;
+        this.sliding = false;
       }
 			delete this.pressed[e.key.toLowerCase()];
 			  if(e.key == "ArrowUp" || e.key == "ArrowLeft" || e.key == "ArrowRight" || e.key == "ArrowDown" ||
@@ -109,7 +115,8 @@ class Player{
         console.log("sliding? horizontal component equals", Math.sin(this.theta), "and vertical component equals", Math.cos(this.theta))
         this.dx += 50*Math.sin(this.theta)
         this.dz += -50*Math.cos(this.theta)
-        this.slidingTimer = 60*5;
+        this.slidingTimer = 60;
+        this.sliding = true;
         //this.deaccelerationFactor = 0.999
         }
       }
@@ -185,6 +192,12 @@ class Player{
       this.jumping = true;
 	  this.grounded = false;
     }
+
+    if (this.slidingTimer > 0) {
+      this.slidingTimer--;
+    } else {
+      this.sliding = false;
+    }
 	
   let dKey, aKey, wKey, sKey = 0;
   
@@ -193,13 +206,12 @@ class Player{
     this.divingTheta = this.theta;
     this.divingThetaDebounce = false;
   }
-  this.deaccelerationFactor = 0.9; // Normal friction
+  
   this.pressed["d"] ? dKey = 1 : dKey = 0;
   this.pressed["a"] ? aKey = 1 : aKey = 0;
   this.pressed["w"] ? wKey = 1 : wKey = 0;
   this.pressed["s"] ? sKey = 1 : sKey = 0;
   this.pressed["shift"] == true ? this.sprinting = true : this.sprinting = false;
-  console.log()
   
   this.moveStrength = this.sprinting ? this.sprintStrength : this.walkStrength;
   if (this.pressed["control"]) {
@@ -262,9 +274,13 @@ this.driver.body.velocity.z = impulse.z;
 
   //console.log(`dx: ${this.dx.toFixed(2)}, dz: ${this.dz.toFixed(2)}, strafe: ${strafe}, forward: ${forward}, x_vel: ${this.dx * Math.cos(this.theta).toFixed(2)} grounded: ${this.isGrounded()}`);
   
+  this.currentDeaccelerationFactor = this.deaccelerationFactor
+  if (this.sliding) {
+    this.currentDeaccelerationFactor = this.deaccelerationFactorWhileSliding;
+  }
   if (!this.diving) {
-    this.dx *= this.deaccelerationFactor;
-    this.dz *= this.deaccelerationFactor;
+    this.dx *= this.currentDeaccelerationFactor;
+    this.dz *= this.currentDeaccelerationFactor;
   }
 
 
