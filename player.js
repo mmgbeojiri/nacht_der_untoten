@@ -28,6 +28,8 @@ class Player{
   
   this.deaccelerationFactor = 0.9; // Number between 0 and 1, 1 is no friction and 0 is all friction
 
+  this.slidingTimer = 0;
+
 
     this.restore = false;
 	this.initialPos = initialPos;
@@ -107,6 +109,8 @@ class Player{
         console.log("sliding? horizontal component equals", Math.sin(this.theta), "and vertical component equals", Math.cos(this.theta))
         this.dx += 50*Math.sin(this.theta)
         this.dz += -50*Math.cos(this.theta)
+        this.slidingTimer = 60*5;
+        //this.deaccelerationFactor = 0.999
         }
       }
       }
