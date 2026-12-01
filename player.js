@@ -31,8 +31,10 @@ class Player{
   
   this.deaccelerationFactor = 0.9; // Number between 0 and 1, 1 is no friction and 0 is all friction
   this.deaccelerationFactorWhileSliding = 0.99 // Number > deaccelerationfactor
-  
   this.currentDeaccelerationFactor = 0.9;
+  
+  this.slidingPushImpulse = 15 
+  
   this.slidingTimer = 0;
 
 
@@ -89,10 +91,12 @@ class Player{
 		if(activeCamera == this.name){
 			this.pressed[e.key.toLowerCase()] = true; 
 
+      // proning
       if (this.pressed["c"] && !this.sprinting && !this.diving) { // this is lowercase c, if shift + c is that we dont want to prone, we want to dive
         this.proning = !this.proning; // Toggle proning state
       }
 
+      // dolphin diving
       if((e.key == "C" || e.key=="c") && this.sprinting) {
         if (this.proning) {this.proning = false; }
         else if (this.sprinting && dolphinDiveDebounce) {
@@ -113,11 +117,9 @@ class Player{
         if (this.pressed["shift"] == true) {
         if (slidingDebounce) {        slidingDebounce = false;
         console.log("sliding? horizontal component equals", Math.sin(this.theta), "and vertical component equals", Math.cos(this.theta))
-        this.dx += 50*Math.sin(this.theta)
-        this.dz += -50*Math.cos(this.theta)
-        this.slidingTimer = 60;
+        this.dz -= this.slidingPushImpulse // code that pushes player forward
+        this.slidingTimer = 30;// how long is this.sliding and its deacceleration factor is true for
         this.sliding = true;
-        //this.deaccelerationFactor = 0.999
         }
       }
       }
