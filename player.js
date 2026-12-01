@@ -114,7 +114,7 @@ class Player{
       
 
       if(e.key == "Control") {
-        if (this.pressed["shift"] == true) {
+        if (this.pressed["shift"] == true && !this.diving) {
         if (slidingDebounce) {        slidingDebounce = false;
         console.log("sliding? horizontal component equals", Math.sin(this.theta), "and vertical component equals", Math.cos(this.theta))
         this.dz -= this.slidingPushImpulse // code that pushes player forward
@@ -248,7 +248,7 @@ class Player{
 
   
 
-
+/*
 //this.driver.body.applyImpulse(impulse, new CANNON.Vec3(0, 0, 0)); // this line is commented out because it provides its own friction value
 
 //disagreements occur when a player colides with a wall and bounces off.
@@ -263,7 +263,7 @@ if (Math.abs(this.simulated_velocity_x - this.last_theoretical_velocity_x) > 10)
   console.log("ow")
   this.driver.body.velocity.x = 0
   impulse.x = 0;
-}
+}*/
 
 this.driver.body.velocity.x = impulse.x;
 this.driver.body.velocity.z = impulse.z;
