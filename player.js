@@ -1,7 +1,7 @@
 class Player{
-  constructor(selector, name, initialPos){
+  constructor(selector, name, initialPos) {
     this.name = name;
-	//console.log(this.name)
+    //console.log(this.name)
     this.obj = document.querySelector(selector);
 
     //Walkspeed
@@ -17,123 +17,127 @@ class Player{
     this.jumping = false;
 
     //States
-	this.grounded = false;
-  this.proning = false;
-  this.sprinting = false;
-  this.diving = false;
-  this.sliding = false;
+    this.grounded = false;
+    this.proning = false;
+    this.sprinting = false;
+    this.diving = false;
+    this.sliding = false;
 
-  this.divingTheta = null;
-  this.divingThetaDebounce = true;
+    this.divingTheta = null;
+    this.divingThetaDebounce = true;
 
-  this.cameraHeight = 1;
-  this.targetCameraHeight = 1;
-  
-  this.deaccelerationFactor = 0.9; // Number between 0 and 1, 1 is no friction and 0 is all friction
-  this.deaccelerationFactorWhileSliding = 0.99 // Number > deaccelerationfactor
-  this.currentDeaccelerationFactor = 0.9;
-  
-  this.slidingPushImpulse = 15 
-  
-  this.slidingTimer = 0;
+    this.cameraHeight = 1;
+    this.targetCameraHeight = 1;
+
+    this.deaccelerationFactor = 0.9; // Number between 0 and 1, 1 is no friction and 0 is all friction
+    this.deaccelerationFactorWhileSliding = 0.99 // Number > deaccelerationfactor
+    this.currentDeaccelerationFactor = 0.9;
+
+    this.slidingPushImpulse = 15
+
+    this.slidingTimer = 0;
 
 
     this.restore = false;
-	this.initialPos = initialPos;
- 
-  this.raycaster = new THREE.Raycaster();
-  this.raycaster_direction = new THREE.Vector3(0, -1, 0);
+    this.initialPos = initialPos;
 
-  this.dx = 0;
-  this.dy = 0;
-  this.dz = 0;
-	
+    this.raycaster = new THREE.Raycaster();
+    this.raycaster_direction = new THREE.Vector3(0, -1, 0);
+
+    this.dx = 0;
+    this.dy = 0;
+    this.dz = 0;
+
     // this.dx = 0; this.dy = 0; this.dz = 0;
     this.pressed = [];
 
     this.driver = document.createElement("a-sphere");
-    this.driver.setAttribute("color","yellow");
-    this.driver.setAttribute("opacity",0.1);
-    this.driver.setAttribute("dynamic-body",{mass:1, angularDamping: 0.9});
-    this.driver.setAttribute("radius",0.5);
-	this.driver.setAttribute("position", initialPos);
-	
+    this.driver.setAttribute("color", "yellow");
+    this.driver.setAttribute("opacity", 0.1);
+    this.driver.setAttribute("dynamic-body", { mass: 1, angularDamping: 0.9 });
+    this.driver.setAttribute("radius", 0.5);
+    this.driver.setAttribute("position", initialPos);
+
     this.driver.object3D.position.x = this.obj.object3D.position.x;
     this.driver.object3D.position.y = this.obj.object3D.position.y;
     this.driver.object3D.position.z = this.obj.object3D.position.z;
     scene.append(this.driver);
     this.physicsReady = false;
-    this.driver.addEventListener("body-loaded", ()=>{
+    this.driver.addEventListener("body-loaded", () => {
       this.physicsReady = true;
     })
 
     let dolphinDiveDebounce = true;
     let slidingDebounce = true;
-    window.addEventListener("keyup",(e)=>{
-		if(activeCamera == this.name){
-      if (e.key == "C") {
-        dolphinDiveDebounce = true;
+
+
+    window.addEventListener("keyup", (e) => {
+      if (activeCamera == this.name) {
+        if (e.key == "C") {
+          dolphinDiveDebounce = true;
+        }
+        if (e.key == "Control") {
+          slidingDebounce = true;
+          this.sliding = false;
+        }
+        delete this.pressed[e.key.toLowerCase()];
+        if (e.key == "ArrowUp" || e.key == "ArrowLeft" || e.key == "ArrowRight" || e.key == "ArrowDown" ||
+          e.key == "w" || e.key == "a" || e.key == "s" || e.key == "d") {
+          this.moving = false;
+        }
       }
-      if(e.key == "Control") {
-        slidingDebounce = true;
-        this.sliding = false;
+      //console.log(this.pressed)
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (activeCamera == this.name) {
+        this.pressed[e.key.toLowerCase()] = true;
+
+        // Prone Logic - What happens when C is pressed AND must not be sprinting/diving
+        if (this.pressed["c"] && !this.sprinting && !this.diving) { 
+          this.proning = !this.proning; // Toggle proning state
+        }
+
+        // Dolphin Dive Logic - What happens when C is pressed and sprinting, transitions into diving
+        if ((e.key == "C" || e.key == "c") && this.sprinting && !this.diving) {
+          if (this.proning) { // if already proning, dont dive, just unprone
+            this.proning = false; 
+          } else if (this.sprinting && dolphinDiveDebounce) {
+            console.log("dolphin dive")
+            dolphinDiveDebounce = false;
+            let impulse = new CANNON.Vec3(0, this.jumpStrength * 5, 0); // jump in the dolphin dive
+
+
+            this.driver.body.applyImpulse(impulse, new CANNON.Vec3(0, 0, 0));
+            this.proning = true;
+            this.diving = true;
+          }
+        }
+
+
+        // Sliding Logic - What happens when Control is pressed for the first time, and shifting is held. Can not be diving/proning.
+        if (e.key == "Control") {
+          if (this.pressed["shift"] == true && !this.diving) {
+            if (slidingDebounce) {
+              slidingDebounce = false;
+              console.log("sliding? horizontal component equals", Math.sin(this.theta), "and vertical component equals", Math.cos(this.theta))
+              this.dz -= this.slidingPushImpulse // code that pushes player forward
+              this.slidingTimer = 30;// how long is this.sliding and its deacceleration factor is true for
+              this.sliding = true;
+            }
+          }
+        }
       }
-			delete this.pressed[e.key.toLowerCase()];
-			  if(e.key == "ArrowUp" || e.key == "ArrowLeft" || e.key == "ArrowRight" || e.key == "ArrowDown" ||
-				 e.key == "w" || e.key == "a" || e.key == "s" || e.key == "d" ){
-				this.moving = false;
-			  }
-		}
-          //console.log(this.pressed)
 
     });
-    window.addEventListener("keydown",(e)=>{
-		if(activeCamera == this.name){
-			this.pressed[e.key.toLowerCase()] = true; 
-
-      // proning
-      if (this.pressed["c"] && !this.sprinting && !this.diving) { // this is lowercase c, if shift + c is that we dont want to prone, we want to dive
-        this.proning = !this.proning; // Toggle proning state
-      }
-
-      // dolphin diving
-      if((e.key == "C" || e.key=="c") && this.sprinting) {
-        if (this.proning) {this.proning = false; }
-        else if (this.sprinting && dolphinDiveDebounce) {
-          console.log("dolphin dive")
-          dolphinDiveDebounce = false;
-          let impulse = new CANNON.Vec3(0, this.jumpStrength * 5, 0); // jump in the dolphin dive
-
-          
-      this.driver.body.applyImpulse(impulse, new CANNON.Vec3(0, 0, 0));
-          this.proning = true;
-          this.diving = true;
-        }
-      }
-
-      
-
-      if(e.key == "Control") {
-        if (this.pressed["shift"] == true && !this.diving) {
-        if (slidingDebounce) {        slidingDebounce = false;
-        console.log("sliding? horizontal component equals", Math.sin(this.theta), "and vertical component equals", Math.cos(this.theta))
-        this.dz -= this.slidingPushImpulse // code that pushes player forward
-        this.slidingTimer = 30;// how long is this.sliding and its deacceleration factor is true for
-        this.sliding = true;
-        }
-      }
-      }
-      }
-
-		});
 
 
-      //console.log(this.pressed)
-      
-      
-      this.health = 100;
-    }
-    
+    //console.log(this.pressed)
+
+
+    this.health = 100;
+  }
+
 
 
   
