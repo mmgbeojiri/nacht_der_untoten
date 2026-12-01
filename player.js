@@ -247,9 +247,9 @@ class Player{
 }
 
   
-
+// I had to comment this entire section outside due to "disagreements" not allowing movement with the sliding function, due to how they prohibit changing my this.dx directly. :(
 /*
-//this.driver.body.applyImpulse(impulse, new CANNON.Vec3(0, 0, 0)); // this line is commented out because it provides its own friction value
+
 
 //disagreements occur when a player colides with a wall and bounces off.
 // disagreements are when the simulated velocity is differenent than the theoratical velocity.
