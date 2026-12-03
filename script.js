@@ -248,6 +248,7 @@ AFRAME.registerComponent("obstacle-interactable", {
         objectName: {type: "string", default: "door"}
     },
     init: function () {
+        this.timeTillObstacleBought = 60;
         this.isPlayerNearThisObstacle = false;
         this.debounce = 0;
         this.bought = false;
@@ -266,22 +267,39 @@ AFRAME.registerComponent("obstacle-interactable", {
                     this.isPlayerNearThisObstacle = true;
                     this.textActive = true;
                     console.log("player is near this unbought obstacle for the first time")
-                updateBoardText(true, `Press F to ${this.data.verb} the ${this.data.objectName}. (Cost: ${this.data.price})`);
+                updateBoardText(true, `Press F to ${this.data.verb} the ${this.data.objectName}. (Cost: ${this.data.price}). ${this.timeTillObstacleBought}`);
                 } 
-                if (interactkey) { // f key pressed, attempt to board. if 
-                // data
-                }
                 
                 
-            }
+             
             
             
             
 
-        } else { // player is not near this window
+        } 
+        if (interactkey) { // f key pressed, attempt to board. if 
+                // data
+                if (!this.bought) {
+                console.log(this.timeTillObstacleBought)
+                
+
+                if (this.timeTillObstacleBought <= 0) {
+                    this.timeTillObstacleBought = 0;
+                    console.log("door bought!")
+                    this.bought = true;
+                    console.log(this.el.firstElementChild)
+                    this.el.firstElementChild.setAttribute("opacity",0);
+                    this.el.firstElementChild.removeAttribute("static-body");
+                } else {
+                    this.timeTillObstacleBought -= timeDelta/16;
+                }
+                }   }
+            
+    } else { // player is not near this window
             if (this.textActive) {
                 this.isPlayerNearThisObstacle = false;
                 this.textActive = false;
+                this.timeTillObstacleBought = 60;
                 updateBoardText()
             }
         }
@@ -325,7 +343,6 @@ document.addEventListener("keyup", function (event) {
 
 
 function updateBoardText(interactableOverride = false, overrideText = "") {
-    console.log("interactableOverride",overrideText)
     if (interactableOverride == true) {
         board_window_text.setAttribute("value", overrideText);
     } else
