@@ -315,6 +315,7 @@ function newBoardElement(data) {
     board.setAttribute("height", 0.3);
     board.setAttribute("depth", 0.1);
     board.setAttribute("color", "#895129");
+    board.setAttribute("static-body", "shape: box;")
     return board;
 }
 
