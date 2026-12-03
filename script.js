@@ -239,6 +239,56 @@ AFRAME.registerComponent("crates", {
     }
 })
 
+AFRAME.registerComponent("obstacle-interactable", {
+    schema: {
+        price: { type: "number", default: 500 },
+        height: {type: "number", default: 2},
+        width: {type: "number", default: 2},
+        verb: {type: "string", default: "open"},
+        objectName: {type: "string", default: "door"}
+    },
+    init: function () {
+        this.isPlayerNearThisObstacle = false;
+        this.debounce = 0;
+        this.bought = false;
+        this.canBeInteractedWith = true;
+        this.textActive = false;
+        console.log(`created interactable obstacle, priced at ${this.data.price}`);
+        console.log(this.el.getAttribute("position"));
+        
+    },
+    tick: function (time, timeDelta) {
+      
+        if (this.el.getAttribute("position").distanceTo(actualplayer.getPosition()) < 3 && Math.abs(this.el.getAttribute("position").y - actualplayer.getPosition().y) < this.data.height) {
+            if (!this.isPlayerNearThisObstacle) {
+                
+                if (!this.bought) { // if player is near window and its not full
+                    this.isPlayerNearThisObstacle = true;
+                    this.textActive = true;
+                    console.log("player is near this unbought obstacle for the first time")
+                updateBoardText(true, `Press F to ${this.data.verb} the ${this.data.objectName}. (Cost: ${this.data.price})`);
+                } 
+                if (interactkey) { // f key pressed, attempt to board. if 
+                // data
+                }
+                
+                
+            }
+            
+            
+            
+
+        } else { // player is not near this window
+            if (this.textActive) {
+                this.isPlayerNearThisObstacle = false;
+                this.textActive = false;
+                updateBoardText()
+            }
+        }
+
+    }
+})
+
 function newBoardElement(data) {
     let board = document.createElement("a-box");
     board.setAttribute("position", `${data.position.x} ${data.position.y + 2 + (Math.random()-0.5)*1.5} ${data.position.z + 0.5}`);
@@ -274,7 +324,11 @@ document.addEventListener("keyup", function (event) {
 
 
 
-function updateBoardText() {
+function updateBoardText(interactableOverride = false, overrideText = "") {
+    console.log("interactableOverride",overrideText)
+    if (interactableOverride == true) {
+        board_window_text.setAttribute("value", overrideText);
+    } else
     if (windowsNearPlayer > 0) {
         board_window_text.setAttribute("value", `Press F to board the window.`);
     } else {
