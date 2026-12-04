@@ -119,7 +119,7 @@ class Player{
 
         // Sliding Logic - What happens when Control is pressed for the first time, and shifting is held. Can not be diving/proning.
         if (e.key == "Control") {
-          if (this.pressed["shift"] == true && !this.diving) {
+          if (this.pressed["shift"] == true && !this.diving && !this.proning && this.isGrounded()) {
             if (slidingDebounce) {
               slidingDebounce = false;
               console.log("sliding? horizontal component equals", Math.sin(this.theta), "and vertical component equals", Math.cos(this.theta))
