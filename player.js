@@ -127,6 +127,8 @@ class Player{
               this.slidingTimer = 30;// how long is this.sliding and its deacceleration factor is true for
               this.sliding = true;
             }
+          } else{
+            slidingDebounce = false;
           }
         }
       }
