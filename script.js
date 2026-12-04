@@ -436,7 +436,9 @@ const secondfloorceiling = new Tile(-15, -1, -13, 7, 8, false) //second floor
 const secondfloorceilingstairs = new Tile(-15, -2, -30, -25, 8, false)
 const secondfloorceilinghallway2 = new Tile(-15, 16, -25, -13, 8, false); //hallway
 
-actualplayer = new Player("#firstfloor", "player", {x: -8, y: 1.6, z: -10});
+//actualplayer = new Player("#firstfloor", "player", {x: -8, y: 1.6, z: -10});
+
+actualplayer = new Player("#firstfloor", "player", {x: 5, y: 1.6, z: 30});
 playerPosition = actualplayer.getPosition();
 
 console.log(actualplayer.driver)
