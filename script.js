@@ -94,6 +94,8 @@ AFRAME.registerComponent("window", {
                         this.debounce = 60
                         this.el.appendChild(newBoardElement(this.data))
                         this.data.boards++;
+                        actualplayer.points += 10;
+                        updatePointsText();
                         
                     } else {
                         this.debounce -= timeDelta/16;
@@ -267,7 +269,7 @@ AFRAME.registerComponent("obstacle-interactable", {
                     this.isPlayerNearThisObstacle = true;
                     this.textActive = true;
                     console.log("player is near this unbought obstacle for the first time")
-                updateBoardText(true, `Press F to ${this.data.verb} the ${this.data.objectName}. (Cost: ${this.data.price}). ${this.timeTillObstacleBought}`);
+                updateBoardText(true, `Hold F to ${this.data.verb} the ${this.data.objectName}. (Cost: ${this.data.price}).`);
                 } 
                 
                 
@@ -284,12 +286,17 @@ AFRAME.registerComponent("obstacle-interactable", {
                 
 
                 if (this.timeTillObstacleBought <= 0) {
+                    //buying obstacle
                     this.timeTillObstacleBought = 0;
                     console.log("door bought!")
                     this.bought = true;
                     console.log(this.el.firstElementChild)
                     this.el.firstElementChild.setAttribute("opacity",0);
                     this.el.firstElementChild.removeAttribute("static-body");
+                    updateBoardText(false)
+                    actualplayer.points -= this.data.price;
+                    updatePointsText();
+
                 } else {
                     this.timeTillObstacleBought -= timeDelta/16;
                 }
@@ -352,6 +359,12 @@ function updateBoardText(interactableOverride = false, overrideText = "") {
     } else {
         board_window_text.setAttribute("value", ``);
     }
+}
+
+function updatePointsText() {
+    let points_text = document.getElementById("points");
+    points_text.setAttribute("value", `${actualplayer.getPoints()}`);
+    
 }
 
 function updateHud() {

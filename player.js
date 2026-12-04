@@ -48,6 +48,8 @@ class Player{
     this.dy = 0;
     this.dz = 0;
 
+    this.points = 500;
+
     // this.dx = 0; this.dy = 0; this.dz = 0;
     this.pressed = [];
 
@@ -363,6 +365,9 @@ this.driver.body.velocity.z = impulse.z;
       } else {
         return {x: 0, y: 0, z: 0};
       }
+  }
+  getPoints(){
+    return this.points;
   }
   
   getFirstFarElement(array, threshold) { 

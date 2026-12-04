@@ -46,19 +46,23 @@
     <a-entity camera position="-8 1.6 -10" look-controls="pointerLockEnabled: true" active="true"  id="firstfloor">
       <a-text id="playerpos"
         value="" 
-        position="-0.5 0.6 -1" 
-        scale="0.3 0.3 0.3" 
+        position="-0.05 0.06 -0.1" 
+        scale="0.03 0.03 0.03" 
         color="#FFFFFF"
-        align="center">
+        align="left">
       </a-text>
       <a-text value="" id="boardwindow"
-        position="0 0.0 -1" 
-        scale="0.2 0.2 0.2" 
+        position="0 0.0 -0.2" 
+        scale="0.05 0.05 0.05" 
         color="#FFFFFF"
         align="center">
       </a-text>
-      <a-cursor geometry="primitive: circle; radius:0.005"
-            material="color: white; shader: flat"></a-cursor>
+      <a-text id="points"value="500"
+      position="0.14 -0.07 -0.1" 
+        scale="0.05 0.05 0.05" 
+        color="#FFFFFF"
+        align="right"></a-text>
+      <a-cursor geometry="primitive: circle; radius:0.0005" material="color: white; shader: flat" position="0 0 -0.1" ></a-cursor>
     </a-entity>
     </a-entity>
 
@@ -110,9 +114,9 @@
     <a-box static-body position="-1 2 -4" rotation="0 0 0" height="4" color="#3c3636" width="1" depth="19"></a-box>
 
     <!-- Door -->
-     <a-box static-body position="-5 2 -14" rotation="0 0 0" height="4" color="#000" width="1" depth="1"></a-box>
-     <a-box static-body position="-8 2 -14" rotation="0 0 0" height="4" color="#000" width="1" depth="1"></a-box>
-      <a-box static-body position="-6.5 3.5 -14" rotation="0 0 0" height="1" color="#000" width="2" depth="1"></a-box>
+     <a-box static-body position="-5 2 -14" rotation="0 0 0" height="4" color="#3c3636" width="1" depth="1"></a-box>
+     <a-box static-body position="-8 2 -14" rotation="0 0 0" height="4" color="#3c3636" width="1" depth="1"></a-box>
+      <a-box static-body position="-6.5 3.5 -14" rotation="0 0 0" height="1" color="#3c3636" width="2" depth="1"></a-box>
       <a-entity position="-6.5 1.5 -14" obstacle-interactable="price: 500; height: 3; width: 2" >
         <a-box  static-body  rotation="0 0 0" height="3" color="#895129" width="2" depth="0.5"></a-box>
       </a-entity>
