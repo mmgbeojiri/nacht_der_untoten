@@ -436,10 +436,17 @@ function updatePointsText() {
 
 function updateHud() {
     player_pos_text.setAttribute("value",
-        `Position: 
-      x:${actualplayer.getPosition().x.toFixed(2)} y:${actualplayer.getPosition().y.toFixed(2)} z:${actualplayer.getPosition().z.toFixed(2)}
-      windowsnearplayer: ${windowsNearPlayer}
-      velocity: ${actualplayer.getVelocity().x.toFixed(2)}, ${actualplayer.getVelocity().y.toFixed(2)}, ${actualplayer.getVelocity().z.toFixed(2)}`
+        `Position: x:${actualplayer.getPosition().x.toFixed(2)} y:${actualplayer.getPosition().y.toFixed(2)} z:${actualplayer.getPosition().z.toFixed(2)}
+        velocity: ${actualplayer.getVelocity().x.toFixed(2)}, ${actualplayer.getVelocity().y.toFixed(2)}, ${actualplayer.getVelocity().z.toFixed(2)}
+        rotation: ${playerCamera.getAttribute("rotation").x.toFixed(2)}, ${playerCamera.getAttribute("rotation").y.toFixed(2)}, ${playerCamera.getAttribute("rotation").z.toFixed(2)}
+        windowsnearplayer: ${windowsNearPlayer}
+        Proning: ${actualplayer.proning}, Sprinting: ${actualplayer.sprinting}, Diving: ${actualplayer.diving}, Sliding: ${actualplayer.sliding}
+        `
+        /*    this.grounded = false;
+    this.proning = false;
+    this.sprinting = false;
+    this.diving = false;
+    this.sliding = false; */
       
     );
     requestAnimationFrame(updateHud);
@@ -452,7 +459,7 @@ function loop() {
 
 
 let camerarig = document.querySelector("#cameraRig")
-let player = document.getElementById("firstfloor");
+let playerCamera = document.getElementById("firstfloor");
 //let playerPosition = player.getAttribute("position");
 let scene = document.querySelector("a-scene");
 let activeCamera = "player";
