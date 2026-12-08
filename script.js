@@ -314,6 +314,73 @@ AFRAME.registerComponent("obstacle-interactable", {
     }
 })
 
+AFRAME.registerComponent("couch", {
+    init: function () {
+    /*<a-box dynamic-body  wireframe="true" width="4" height="1.5" depth="1.25" position="6 1 28">
+       <a-box color="#2c2626" position="-1 -0.4 0.125" width="0.95" height="0.5" depth="1"></a-box>
+       <a-box color="#3c3636" position="-1 -0.1 0.125" width="0.95" height="0.2" depth="0.9"></a-box>
+       <a-box color="#2c2626" position="0 -0.4 0.125" width="0.95" height="0.5" depth="1"></a-box>
+       <a-box color="#3c3636" position="0 -0.1 0.125" width="0.95" height="0.2" depth="0.9"></a-box>
+       <a-box color="#2c2626" position="1 -0.4 0.125" width="0.95" height="0.5" depth="1"></a-box>
+       <a-box color="#3c3636" position="1 -0.1 0.125" width="0.95" height="0.2" depth="0.9"></a-box>
+
+       <a-box color="#3c3636" position="1.75 -0.125 0.125" width="0.5" height="1.25" depth="1"></a-box>
+       <a-box color="#3c3636" position="-1.75 -0.125 0.125" width="0.5" height="1.25" depth="1"></a-box>
+       <a-box color="#3c3636" position="0 0 -0.375" width="4" height="1.5" depth="0.5"></a-box>
+      </a-box>*/
+        let couchArmRestLeft = document.createElement("a-box"); // <a-box color="#3c3636" position="1.75 -0.125 0.125" width="0.5" height="1.25" depth="1"></a-box>
+        couchArmRestLeft.setAttribute("color", "#3c3636");
+        couchArmRestLeft.setAttribute("position", `-1.75 -0.125 0.125`);
+        couchArmRestLeft.setAttribute("width", "0.5");
+        couchArmRestLeft.setAttribute("height", "1.25");
+        couchArmRestLeft.setAttribute("depth", "1");
+        this.el.appendChild(couchArmRestLeft);
+
+        let couchArmRestRight = document.createElement("a-box"); // <a-box color="#3c3636" position="1.75 -0.125 0.125" width="0.5" height="1.25" depth="1"></a-box>
+        couchArmRestRight.setAttribute("color", "#3c3636");
+        couchArmRestRight.setAttribute("position", `1.75 -0.125 0.125`);
+        couchArmRestRight.setAttribute("width", "0.5");
+        couchArmRestRight.setAttribute("height", "1.25");
+        couchArmRestRight.setAttribute("depth", "1");
+        this.el.appendChild(couchArmRestRight);
+
+        let couchBack = document.createElement("a-box"); // <a-box color="#3c3636" position="0 0 -0.375" width="4" height="1.5" depth="0.5"></a-box>
+        couchBack.setAttribute("color", "#3c3636");
+        couchBack.setAttribute("position", `0 0 -0.375`);
+        couchBack.setAttribute("width", "4");
+        couchBack.setAttribute("height", "1.5");
+        couchBack.setAttribute("depth", "0.5");
+        this.el.appendChild(couchBack);
+
+        
+
+        for (let i = -1; i <= 1; i++) {
+
+
+            let couchpart = document.createElement("a-box"); //        <a-box color="#2c2626" position="-1 -0.4 0.125" width="0.95" height="0.5" depth="1"></a-box>
+            
+            couchpart.setAttribute("color", "#2c2626");
+            couchpart.setAttribute("position", `${i} ${-0.4} ${0.125}`);
+            couchpart.setAttribute("width", "0.95");
+            couchpart.setAttribute("height", "0.5");
+            couchpart.setAttribute("depth", "1");
+            this.el.appendChild(couchpart);
+
+            let couchcushion = document.createElement("a-box"); //        <a-box color="#3c3636" position="-1 -0.1 0.125" width="0.95" height="0.2" depth="0.9"></a-box>
+            couchcushion.setAttribute("color", "#3c3636");
+            couchcushion.setAttribute("position", `${i} ${-0.1} ${0.125}`);
+            couchcushion.setAttribute("width", "0.95");
+            couchcushion.setAttribute("height", "0.2");
+            couchcushion.setAttribute("depth", "0.9");
+            this.el.appendChild(couchcushion);
+        }
+
+        
+
+
+    }
+});
+
 function newBoardElement(data) {
     let board = document.createElement("a-box");
     board.setAttribute("position", `${data.position.x} ${data.position.y + 2 + (Math.random()-0.5)*1.5} ${data.position.z + 0.5}`);
@@ -436,9 +503,9 @@ const secondfloorceiling = new Tile(-15, -1, -13, 7, 8, false) //second floor
 const secondfloorceilingstairs = new Tile(-15, -2, -30, -25, 8, false)
 const secondfloorceilinghallway2 = new Tile(-15, 16, -25, -13, 8, false); //hallway
 
-//actualplayer = new Player("#firstfloor", "player", {x: -8, y: 1.6, z: -10});
+actualplayer = new Player("#firstfloor", "player", {x: -8, y: 1.6, z: -10});
 
-actualplayer = new Player("#firstfloor", "player", {x: 5, y: 1.6, z: 30});
+//actualplayer = new Player("#firstfloor", "player", {x: 5, y: 1.6, z: 30});
 playerPosition = actualplayer.getPosition();
 
 console.log(actualplayer.driver)

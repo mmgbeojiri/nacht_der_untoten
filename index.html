@@ -121,6 +121,11 @@
         <a-box  static-body  rotation="0 0 0" height="3" color="#895129" width="2" depth="0.5"></a-box>
       </a-entity>
 
+      <!-- Obstacles-->
+       <a-entity position="-4 3.5 3.5" rotation="150 55 -30" couch>
+        <a-box wireframe="true" scale="3 3 3" static-body ></a-box>
+       </a-entity>
+
     <!-- Walls - Hallway-->
     <a-box static-body position="0 2 -14" rotation="0 0 0" height="4" color="#3c3636" width="9" depth="1"></a-box>
     <a-box static-body position="-12 2 -14" rotation="0 0 0" height="4" color="#3c3636" width="7" depth="1"></a-box>
@@ -160,7 +165,9 @@
        <a-box color="#3c3636" position="1.75 -0.125 0.125" width="0.5" height="1.25" depth="1"></a-box>
        <a-box color="#3c3636" position="-1.75 -0.125 0.125" width="0.5" height="1.25" depth="1"></a-box>
        <a-box color="#3c3636" position="0 0 -0.375" width="4" height="1.5" depth="0.5"></a-box>
-  </a-box>
+      </a-box>
+
+      <a-entity dynamic-body couch position="6 1 25"></a-entity>
 
     <!-- Windows -->
      <a-entity  window="width: 4" position="-16 0 -10.5" rotation="0 90 0"></a-entity>

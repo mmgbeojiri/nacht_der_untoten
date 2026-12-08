@@ -368,6 +368,9 @@ this.driver.body.velocity.z = impulse.z;
         return {x: 0, y: 0, z: 0};
       }
   }
+  getRotation() {
+    
+  }
   getPoints(){
     return this.points;
   }
