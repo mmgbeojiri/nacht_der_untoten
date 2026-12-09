@@ -291,8 +291,10 @@ AFRAME.registerComponent("obstacle-interactable", {
                     console.log("door bought!")
                     this.bought = true;
                     console.log(this.el.firstElementChild)
-                    this.el.firstElementChild.setAttribute("opacity",0);
+                    /*this.el.firstElementChild.setAttribute("opacity",0);
                     this.el.firstElementChild.removeAttribute("static-body");
+                    */
+                   this.el.firstElementChild?.remove();
                     updateBoardText(false)
                     actualplayer.points -= this.data.price;
                     updatePointsText();
@@ -328,6 +330,10 @@ AFRAME.registerComponent("couch", {
        <a-box color="#3c3636" position="-1.75 -0.125 0.125" width="0.5" height="1.25" depth="1"></a-box>
        <a-box color="#3c3636" position="0 0 -0.375" width="4" height="1.5" depth="0.5"></a-box>
       </a-box>*/
+
+        this.el.setAttribute("height", 3);
+        this.el.setAttribute("width", 3);
+        this.el.setAttribute("depth", 3);
         let couchArmRestLeft = document.createElement("a-box"); // <a-box color="#3c3636" position="1.75 -0.125 0.125" width="0.5" height="1.25" depth="1"></a-box>
         couchArmRestLeft.setAttribute("color", "#3c3636");
         couchArmRestLeft.setAttribute("position", `-1.75 -0.125 0.125`);
