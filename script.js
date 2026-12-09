@@ -76,7 +76,7 @@ AFRAME.registerComponent("window", {
     tick: function (time, timeDelta) {
         this.canBeBoarded = this.data.boards < max_boards;
 
-        if (this.el.getAttribute("position").distanceTo(actualplayer.getPosition()) < 5 && Math.abs(this.el.getAttribute("position").y- actualplayer.getPosition().y) < this.data.height) {
+        if (this.el.getAttribute("position").distanceTo(actualplayer.getPosition()) < 3 && Math.abs(this.el.getAttribute("position").y- actualplayer.getPosition().y) < this.data.height) {
             if (!this.isPlayerNearThisWindow) {
                 
                 if (this.canBeBoarded) { // if player is near window and its not full
