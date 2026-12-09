@@ -9,7 +9,7 @@
   <body>
     <div id="display" z-index="1" style="position: absolute; top: 10px; left: 10px; color: white; font-size: 18px;"></div>
    
-    <a-scene stats physics="debug: true;  gravity: -9.8;" keyboard-shortcuts="enterVR: false; exitVR: false;">
+    <a-scene stats physics="debug: false;  gravity: -9.8;" keyboard-shortcuts="enterVR: false; exitVR: false;">
 
       <a-assets>
         <img id="grid"  src="grid.jpg"/>
@@ -122,10 +122,12 @@
       </a-entity>
 
       <!-- Obstacles-->
-       <a-entity position="-4 3.5 3.5" obstacle-interactable="price: 500; height: 4; width: 4; verb: move; objectName: couch;" >
-      <a-entity couch wireframe="true"   rotation="150 55 -30" width="3" height="3" depth="3" static-body="shape: box;" >
+       <a-entity position="-4 3.5 3.5" obstacle-interactable="price: 500; height: 3; width: 3; verb: move; objectName: couch;" >
+        <a-box wireframe="true" width="3" height="3" depth="3" static-body>
+          <a-entity couch wireframe="true"   rotation="150 55 -30"  >
+          </a-entity>
+        </a-box>
        
-       </a-entity>
        </a-entity>
 
     <!-- Walls - Hallway-->
