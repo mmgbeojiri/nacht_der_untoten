@@ -281,28 +281,31 @@ AFRAME.registerComponent("obstacle-interactable", {
         } 
         if (interactkey) { // f key pressed, attempt to board. if 
                 // data
-                if (!this.bought) {
+                if (!this.bought) { // this is not bought, 
                 console.log(this.timeTillObstacleBought)
                 
 
-                if (this.timeTillObstacleBought <= 0) {
-                    //buying obstacle
-                    this.timeTillObstacleBought = 0;
-                    console.log("door bought!")
-                    this.bought = true;
-                    console.log(this.el.firstElementChild)
-                    /*this.el.firstElementChild.setAttribute("opacity",0);
-                    this.el.firstElementChild.removeAttribute("static-body");
-                    */
-                   this.el.firstElementChild?.remove();
-                    updateBoardText(false)
-                    actualplayer.points -= this.data.price;
-                    updatePointsText();
+                    if (this.timeTillObstacleBought <= 0) { // and if our holding debounce is done
+                        //we can buy obstacle
+                        this.timeTillObstacleBought = 0;
+                        console.log("door bought!")
+                        this.bought = true;
+                        console.log(this.el.firstElementChild)
+                        
+                    this.el.firstElementChild?.remove();
+                        updateBoardText(false)
+                        actualplayer.points -= this.data.price;
+                        updatePointsText();
 
-                } else {
-                    this.timeTillObstacleBought -= timeDelta/16;
-                }
-                }   }
+                    } else {
+                        if (actualplayer.getPoints() >= this.data.price) {
+                            this.timeTillObstacleBought -= timeDelta/16;
+                        } else {
+                            //function for if player has no money
+                        }
+                    }
+                }   
+            }
             
     } else { // player is not near this window
             if (this.textActive) {
