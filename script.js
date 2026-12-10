@@ -245,7 +245,7 @@ AFRAME.registerComponent("obstacle-interactable", {
     schema: {
         price: { type: "number", default: 500 },
         height: {type: "number", default: 2},
-        width: {type: "number", default: 2},
+        squareSide: {type: "number", default: 2},
         verb: {type: "string", default: "open"},
         objectName: {type: "string", default: "door"}
     },
@@ -262,7 +262,7 @@ AFRAME.registerComponent("obstacle-interactable", {
     },
     tick: function (time, timeDelta) {
       
-        if (this.el.getAttribute("position").distanceTo(actualplayer.getPosition()) < 3 && Math.abs(this.el.getAttribute("position").y - actualplayer.getPosition().y) < this.data.height) {
+        if (this.el.getAttribute("position").distanceTo(actualplayer.getPosition()) < this.data.squareSide+1 && Math.abs(this.el.getAttribute("position").y - actualplayer.getPosition().y) < this.data.height) {
             if (!this.isPlayerNearThisObstacle) {
                 
                 if (!this.bought) { // if player is near window and its not full
@@ -457,12 +457,10 @@ function updateHud() {
     );
     requestAnimationFrame(updateHud);
 }
-
 function loop() {
         actualplayer.update();
         requestAnimationFrame(loop);
     }
-
 
 let camerarig = document.querySelector("#cameraRig")
 let playerCamera = document.getElementById("firstfloor");
