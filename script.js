@@ -446,7 +446,7 @@ function updateHud() {
         velocity: ${actualplayer.getVelocity().x.toFixed(2)}, ${actualplayer.getVelocity().y.toFixed(2)}, ${actualplayer.getVelocity().z.toFixed(2)}
         rotation: ${playerCamera.getAttribute("rotation").x.toFixed(2)}, ${playerCamera.getAttribute("rotation").y.toFixed(2)}, ${playerCamera.getAttribute("rotation").z.toFixed(2)}
         windowsnearplayer: ${windowsNearPlayer}
-        Proning: ${actualplayer.proning}, Sprinting: ${actualplayer.sprinting}, Diving: ${actualplayer.diving}, Sliding: ${actualplayer.sliding}
+        Proning: ${actualplayer.proning}, Sprinting: ${actualplayer.sprinting}, Diving: ${actualplayer.diving}, Sliding: ${actualplayer.sliding} Grounded: ${actualplayer.grounded}
         `
         /*    this.grounded = false;
     this.proning = false;
