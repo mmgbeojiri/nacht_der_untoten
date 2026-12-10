@@ -123,7 +123,17 @@ class Player{
             if (slidingDebounce) {
               slidingDebounce = false;
               console.log("sliding? horizontal component equals", Math.sin(this.theta), "and vertical component equals", Math.cos(this.theta))
-              this.dz -= this.slidingPushImpulse // code that pushes player forward
+              // OmniMovement - BO7 feature that allows sliding in any direction
+              if (this.pressed["s"] == true){
+                this.dz += this.slidingPushImpulse //back
+              } else if (this.pressed["a"] == true){
+                this.dx -= this.slidingPushImpulse //left
+              } else if (this.pressed["d"] == true){
+                this.dx += this.slidingPushImpulse //right
+              } else {
+
+                this.dz -= this.slidingPushImpulse // code that pushes player forward
+              }
               this.slidingTimer = 30;// how long is this.sliding and its deacceleration factor is true for
               this.sliding = true;
             }
