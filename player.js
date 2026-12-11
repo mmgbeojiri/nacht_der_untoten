@@ -5,13 +5,14 @@ class Player{
     this.obj = document.querySelector(selector);
 
     //Walkspeed
-    this.walkStrength = 1;
-    this.sprintStrength = 2;
-    this.crouchStrength = 0.5;
-    this.proneStrength = 0.1;
+    this.walkStrength = 0.5;
+    this.sprintStrength = 0.83;
+    this.crouchStrength = 0.29;
+    this.proneStrength = 0.20;
 
     this.moveStrength = this.walkStrength;
-    this.jumpStrength = 1;
+    this.jumpStrength = 0.7;
+    this.diveJumpStrength = 4;
 
     this.moving = false;
     this.jumping = false;
@@ -33,7 +34,7 @@ class Player{
     this.deaccelerationFactorWhileSliding = 0.99 // Number > deaccelerationfactor
     this.currentDeaccelerationFactor = 0.9;
 
-    this.slidingPushImpulse = 15
+    this.slidingPushImpulse = 5
 
     this.slidingTimer = 0;
 
@@ -48,7 +49,7 @@ class Player{
     this.dy = 0;
     this.dz = 0;
 
-    this.points = 500;
+    this.points = 1500;
 
     // this.dx = 0; this.dy = 0; this.dz = 0;
     this.pressed = [];
@@ -107,7 +108,7 @@ class Player{
           } else if (this.sprinting && dolphinDiveDebounce) {
             console.log("dolphin dive")
             dolphinDiveDebounce = false;
-            let impulse = new CANNON.Vec3(0, this.jumpStrength * 5, 0); // jump in the dolphin dive
+            let impulse = new CANNON.Vec3(0, this.diveJumpStrength, 0); // jump in the dolphin dive
 
 
             this.driver.body.applyImpulse(impulse, new CANNON.Vec3(0, 0, 0));

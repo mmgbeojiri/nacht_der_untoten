@@ -524,6 +524,7 @@ playerPosition = actualplayer.getPosition();
 
 console.log(actualplayer.driver)
 updateHud();
+updatePointsText()
 loop();
 
 }
