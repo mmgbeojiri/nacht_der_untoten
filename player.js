@@ -406,7 +406,7 @@ this.driver.body.velocity.z = impulse.z;
 		if (intersects.length > 0) {
       let distance = this.getFirstFarElement(intersects, this.raycaster.near);
 			this.grounded = distance <= 0.7;
-      if (distance <= 0.7) {
+      if (this.grounded && this.dy !== 0) {
         console.log("distance:", distance, intersects);
       }
       return distance <= 0.7;
