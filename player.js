@@ -318,7 +318,7 @@ this.driver.body.velocity.z = impulse.z;
     
 	}*/
 
-  if (this.isGrounded() && (this.driver.body.velocity.y) < 0) {
+  if (this.isGrounded(this.diving) && (this.driver.body.velocity.y) < 0) {
     if (this.diving) {
         console.log("landed from dolphin dive")
         this.divingThetaDebounce = true;
@@ -395,7 +395,7 @@ this.driver.body.velocity.z = impulse.z;
     return threshold;
   }
 
-  isGrounded() {
+  isGrounded(override = false) {
 		let origin = this.driver.object3D.position.clone();
 		this.raycaster.set(origin, this.raycaster_direction);
     this.raycaster.near = 0.5;
@@ -406,7 +406,7 @@ this.driver.body.velocity.z = impulse.z;
 		if (intersects.length > 0) {
       let distance = this.getFirstFarElement(intersects, this.raycaster.near);
 			this.grounded = distance <= 0.7;
-      if (this.grounded && this.dy !== 0) {
+      if (this.grounded && override) {
         console.log("distance:", distance, intersects);
       }
       return distance <= 0.7;
