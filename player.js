@@ -12,7 +12,7 @@ class Player{
 
     this.moveStrength = this.walkStrength;
     this.jumpStrength = 0.7;
-    this.diveJumpStrength = 4;
+    this.diveJumpStrength = 6;
 
     this.moving = false;
     this.jumping = false;
@@ -310,21 +310,21 @@ this.driver.body.velocity.z = impulse.z;
       
 	  //console.log("landed");
     }
-	if (Math.abs(this.driver.body.velocity.y) > 0.01) {
+	/*if (Math.abs(this.driver.body.velocity.y) > 0.01) {
 		this.grounded = false;
     
     }else{
 		this.grounded = true;
     
-	}
+	}*/
 
   if (this.isGrounded() && (this.driver.body.velocity.y) < 0) {
     if (this.diving) {
         console.log("landed from dolphin dive")
         this.divingThetaDebounce = true;
         this.divingTheta = null
+        this.diving = false;
       }
-      this.diving = false;
   }
 
 	
@@ -405,7 +405,11 @@ this.driver.body.velocity.z = impulse.z;
 
 		if (intersects.length > 0) {
       let distance = this.getFirstFarElement(intersects, this.raycaster.near);
-			return distance <= 0.7;
+			this.grounded = distance <= 0.7;
+      if (distance <= 0.7) {
+        console.log("distance:", distance, intersects);
+      }
+      return distance <= 0.7;
 
 		}
 		return false;
