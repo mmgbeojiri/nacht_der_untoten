@@ -400,14 +400,19 @@ this.driver.body.velocity.z = impulse.z;
 		this.raycaster.set(origin, this.raycaster_direction);
     this.raycaster.near = 0.5;
 
+    //is the raycaster only returning the distance from the original position of the driver?
+    //if so, that means that a dolphin dive from a higher height will end prematurely when the difference in height is 0 but still in the air
 		let intersects = this.raycaster.intersectObject(scene.object3D, true);
 
 
 		if (intersects.length > 0) {
       let distance = this.getFirstFarElement(intersects, this.raycaster.near);
 			this.grounded = distance <= 0.7;
-      if (this.grounded && override) {
-        console.log("distance:", distance, intersects);
+      if (override) {
+        console.log("distance", distance, intersects,"origin", origin)
+      if (this.grounded) {
+        console.log("LANDED distance:", distance, intersects, this.driver.body.velocity);
+      }
       }
       return distance <= 0.7;
 
