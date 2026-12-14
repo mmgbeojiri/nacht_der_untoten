@@ -389,7 +389,7 @@ this.driver.body.velocity.z = impulse.z;
     // reason why this exists is because raycaster returns like 8 elements where element is this.raycaster.near and its weird
     for (let i = 0; i < array.length; i++) {
       if (array[i].distance > threshold) {
-        return array[i].distance;
+        return array[i];
       }
     }
     return threshold;
@@ -406,10 +406,11 @@ this.driver.body.velocity.z = impulse.z;
 
 
 		if (intersects.length > 0) {
-      let distance = this.getFirstFarElement(intersects, this.raycaster.near);
+      let nearestObject = this.getFirstFarElement(intersects, this.raycaster.near);
+      let distance = nearestObject.distance;
 			this.grounded = distance <= 0.7;
       if (override) {
-        console.log("distance", distance, intersects,"origin", origin)
+        console.log("distance", distance, intersects,"origin", origin, "nearest object", nearestObject.point)
       if (this.grounded) {
         console.log("LANDED distance:", distance, intersects, this.driver.body.velocity);
       }
